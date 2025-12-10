@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="margin-top: 40px; text-align: center;">
+
+    <h1 class="title" style="font-size: 36px; margin-bottom: 8px;">
+        🌷PinkShop Intan🌷
+    </h1>
+
+    <p class="subtitle">
+        Tugas Sistem Keamanan Informasi<br>
+    </p>
+
+    <div class="card">
+        <h2 style="color: var(--primary); margin-bottom: 10px;">Selamat Datang!</h2>
+        <p>
+            Website ini mensimulasikan aplikasi belanja online bergaya Shopee,
+        </p>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <a class="button" style="min-width: 160px;" href="{{ url_for('dashboard') }}">
+            Masuk ke Dashboard
+        </a>
+    {% else %}
+       <a class="button" href="{{ url_for('login') }}">Login</a>
+<a class="button-outline" href="{{ url_for('register') }}">Daftar</a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

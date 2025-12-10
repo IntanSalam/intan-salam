@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="wrapper" style="max-width:420px; margin-top:60px;">
+
+    <h1 class="title" style="font-size:32px; margin-bottom:4px;">
+        💗 Login PinkShop Intan
+    </h1>
+
+    <p class="subtitle" style="margin-bottom:25px;">
+        Masuk untuk mulai belanja atau mengakses dashboard
+    </p>
+
+    <div class="card" style="padding:28px;">
+
+        <form method="POST" autocomplete="off">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label style="font-weight:600;">Username</label>
+            <input type="text" name="username" placeholder="masukkan username..." required>
+
+            <label style="font-weight:600;">Password</label>
+            <input type="password" name="password" placeholder="masukkan password..." required>
+
+            <button class="button" type="submit" style="width:100%; margin-top:15px;">
+                Masuk Sekarang
+            </button>
+        </form>
+
+    </div>
+
+    <div class="small-link" style="text-align:center; margin-top:18px;">
+        Belum punya akun?
+        <a href="{{ url_for('register') }}" style="color:var(--primary); font-weight:600;">
+            Daftar di sini
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="title">🛍 Kelola Produk</h1>
+<p class="subtitle">Admin dapat melihat dan mengelola daftar produk PinkShop.</p>
+
+<div class="card" style="padding:20px;">
+
+    <table width="100%" cellpadding="10">
+        <thead>
+            <tr style="background:#ffd1ec;">
+                <th>ID</th>
+                <th>Nama Produk</th>
+                <th>Harga</th>
+                <th>Kategori</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in products %}
+            <tr style="background:white;">
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>Rp {{ p.price }}</td>
+                <td>{{ p.category }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

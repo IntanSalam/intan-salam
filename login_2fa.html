@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="wrapper" style="max-width:420px; margin-top:60px;">
+
+    <h1 class="title" style="font-size:30px;">
+        🔐 Verifikasi 2FA
+    </h1>
+
+    <p class="subtitle" style="margin-bottom:25px;">
+        Masukkan kode OTP dari aplikasi authenticator kamu
+    </p>
+
+    <div class="card" style="padding:28px;">
+
+        <form method="POST" autocomplete="off">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label style="font-weight:600;">Kode OTP</label>
+            <input type="text" name="otp" placeholder="6 digit kode OTP..." required>
+
+            <button class="button" type="submit" style="width:100%; margin-top:15px;">
+                Verifikasi
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

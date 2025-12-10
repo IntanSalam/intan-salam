@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="title">✏ Edit Role User</h2>
+
+<div class="card" style="max-width:400px; margin:auto;">
+
+    <p><b>Username:</b> {{ user.username }}</p>
+
+    <form method="post" style="margin-top:15px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label style="font-weight:600;">Pilih Role</label>
+        <select name="role" style="width:100%;">
+            <option value="user"       {% if user.role == "user" %}selected{% endif %}>User</option>
+            <option value="admin"      {% if user.role == "admin" %}selected{% endif %}>Admin</option>
+            <option value="superadmin" {% if user.role == "superadmin" %}selected{% endif %}>Superadmin</option>
+        </select>
+
+        <button class="button" type="submit" style="width:100%; margin-top:10px;">
+            Simpan Perubahan
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

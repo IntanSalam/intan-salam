@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Kelola Pengguna - Superadmin{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div style="text-align:center; margin-top:20px;">
+    <h1 style="
+        font-size:38px;
+        color:#7a0ea6;
+        font-weight:800;
+    ">
+        👥 Kelola Pengguna PinkShop Intan
+    </h1>
+
+    <p style="color:#6a3b72; font-size:17px;">
+        Superadmin dapat mengubah role dan memantau semua user.
+    </p>
+</div>
+
+<!-- CARD WRAPPER -->
+<div style="
+    background:white;
+    max-width:900px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 6px 20px rgba(122, 14, 166, 0.18);
+">
+
+    <h2 style="margin-top:0; color:#7a0ea6;">📋 Daftar User</h2>
+
+    {% if users %}
+    <table style="
+        width:100%;
+        border-collapse:collapse;
+        margin-top:15px;
+        font-size:16px;
+        text-align:left;
+    ">
+        <thead>
+            <tr style="background:#f7e4ff; color:#7a0ea6;">
+                <th style="padding:12px; border-radius:10px 0 0 10px;">ID</th>
+                <th style="padding:12px;">Username</th>
+                <th style="padding:12px;">Role</th>
+                <th style="padding:12px; border-radius:0 10px 10px 0;">Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for u in users %}
+            <tr style="border-bottom:1px solid #f0d8ff;">
+                <td style="padding:12px;">{{ u.id }}</td>
+                <td style="padding:12px;">{{ u.username }}</td>
+                <td style="padding:12px;">{{ u.role }}</td>
+                <td style="padding:12px;">
+                    <a href="{{ url_for('edit_role', user_id=u.id) }}"
+                       style="
+                           background:#7a0ea6;
+                           padding:8px 14px;
+                           border-radius:12px;
+                           color:white;
+                           text-decoration:none;
+                           font-weight:700;
+                           box-shadow:0 4px 12px rgba(122, 14, 166, 0.25);
+                       ">
+                        ✏️ Edit Role
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <p style="margin-top:20px; font-weight:600;">Belum ada user.</p>
+    {% endif %}
+</div>
+
+<!-- BUTTON KEMBALI -->
+<div style="text-align:center; margin-top:20px;">
+    <a href="{{ url_for('dashboard') }}"
+       style="
+        background:#ffd6f8;
+        padding:12px 22px;
+        font-weight:700;
+        text-decoration:none;
+        border-radius:14px;
+        color:#b3006b;
+       ">
+        ⬅ Kembali ke Dashboard Superadmin
+    </a>
+</div>
+
+{% endblock %}

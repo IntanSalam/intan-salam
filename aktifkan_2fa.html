@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="wrapper" style="max-width:480px; margin-top:50px;">
+
+    <h1 class="title" style="font-size:30px;">
+        🌸 Aktifkan Keamanan 2FA
+    </h1>
+
+    <p class="subtitle">
+        Scan kode rahasia di aplikasi Google Authenticator atau sejenisnya,
+        lalu masukkan kode OTP di bawah ini.
+    </p>
+
+    <div class="card" style="padding:25px;">
+
+        <h3 style="color:var(--primary); margin-bottom:10px;">Kode Rahasia Kamu:</h3>
+
+        <p style="font-size:1.1rem; text-align:center; padding:12px; background:white; border-radius:12px;">
+            <b>{{ otp_contoh }}</b>
+        </p>
+
+        <p style="font-size:0.9rem; text-align:center; margin-top:10px;">
+            (Gunakan kode ini di aplikasi Authenticator untuk generate OTP)
+        </p>
+
+        <form method="POST" style="margin-top:20px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label style="font-weight:600;">Masukkan Kode OTP</label>
+            <input type="text" name="otp" placeholder="kode 6 digit..." required>
+
+            <button class="button" type="submit" style="width:100%; margin-top:15px;">
+                Aktifkan 2FA Sekarang
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

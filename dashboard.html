@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{# ==========================
+   USER DASHBOARD (PEMBELI)
+   ========================== #}
+{% if user.role == 'user' %}
+
+    <h1 class="title">🛒 PinkShop Intan – Belanja</h1>
+    <p class="subtitle">
+        Selamat datang, {{ user.username }}! Silakan pilih produk dan tambahkan ke keranjang.
+    </p>
+
+    <!-- PRODUK -->
+    <div class="card">
+        <h3 style="margin-top:0; color:var(--primary);">Produk Tersedia</h3>
+
+        <form method="GET" style="margin-bottom:12px;">
+            <input type="text" name="search" placeholder="Cari produk..." value="{{ request.args.get('search','') }}">
+        </form>
+
+        <div class="product-grid">
+            {% for p in products %}
+            <div class="product-card">
+                {% if p.image_url %}
+                    <img src="{{ p.image_url }}" alt="{{ p.name }}">
+                {% endif %}
+                <div class="badge">{{ p.category or 'Lainnya' }}</div>
+                <div class="product-name">{{ p.name }}</div>
+                <div class="product-price">Rp {{ p.price }}</div>
+
+                <form method="POST" action="{{ url_for('cart_add', product_id=p.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="button button-small" style="width:100%; margin-bottom:4px;">
+                        🛒 Tambah ke Keranjang
+                    </button>
+                </form>
+
+                <form method="POST" action="{{ url_for('wishlist_toggle', product_id=p.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="button-outline button-small" style="width:100%;">
+                        💖 Wishlist
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- KERANJANG -->
+    <div class="card">
+        <h3 style="margin-top:0; color:var(--primary);">Keranjang Belanja</h3>
+
+        {% if cart %}
+            {% for item in cart %}
+            <div class="cart-item">
+                <span>{{ item.name }}</span>
+                <span>Rp {{ item.price }}</span>
+            </div>
+            {% endfor %}
+
+            <p style="margin-top:8px; font-weight:600;">
+                Total: Rp {{ total_price }}
+            </p>
+
+            <form method="POST" action="{{ url_for('checkout') }}" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="button button-small">
+                    ✅ Checkout
+                </button>
+            </form>
+
+            <form method="POST" action="{{ url_for('cart_clear') }}" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="button-outline button-small">
+                    🧹 Bersihkan
+                </button>
+            </form>
+        {% else %}
+            <p>Keranjang masih kosong.</p>
+        {% endif %}
+    </div>
+
+    <!-- RIWAYAT PESANAN -->
+    <div class="card">
+        <h3 style="margin-top:0; color:var(--primary);">Riwayat Pesanan</h3>
+        {% if orders %}
+            {% for o in orders %}
+            <div class="order-item">
+                <strong>Pesanan #{{ o.id }}</strong> — {{ o.created_at.strftime("%d-%m-%Y %H:%M") }}<br>
+                Total: Rp {{ o.total_amount }}
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Belum ada pesanan.</p>
+        {% endif %}
+    </div>
+
+{% endif %}
+
+
+{# ==========================
+   ADMIN DASHBOARD (PENJUAL)
+   ========================== #}
+{% if user.role == 'admin' %}
+
+    <h1 class="title">👑 Panel Admin PinkShop Intan</h1>
+    <p class="subtitle">Kelola produk & pesanan pelanggan.</p>
+
+    <div class="card">
+        <h3 style="color:var(--primary); margin-top:0;">Menu Admin</h3>
+
+        <a href="{{ url_for('admin_products') }}" class="admin-btn">
+            <span class="icon">🛍</span> Kelola Produk
+        </a>
+
+        <a href="#" class="admin-btn">
+            <span class="icon">📦</span> Lihat Pesanan Masuk (bisa ditambah)
+        </a>
+    </div>
+
+{% endif %}
+
+
+{# ==========================
+   SUPERADMIN DASHBOARD
+   ========================== #}
+{% if user.role == 'superadmin' %}
+
+    <h1 class="title">♡ Pusat Kontrol Superadmin</h1>
+    <p class="subtitle">
+        Akses penuh terhadap sistem PinkShop Intan.
+    </p>
+
+    <div class="card">
+        <h3 style="color:var(--primary); margin-top:0;">Menu Superadmin</h3>
+
+        <a href="{{ url_for('admin_users') }}" class="admin-btn">
+            <span class="icon">👥</span> Kelola Pengguna
+        </a>
+
+        <a href="{{ url_for('admin_products') }}" class="admin-btn">
+            <span class="icon">🛍</span> Semua Produk
+        </a>
+
+        <a href="{{ url_for('secret') }}" class="admin-btn">
+            <span class="icon">🛡</span> Panel Penguasa
+        </a>
+
+        <a href="{{ url_for('overlord') }}" class="admin-btn">
+            <span class="icon">🔒</span> Halaman Admin Rahasia
+        </a>
+    </div>
+
+{% endif %}
+
+{% endblock %}
